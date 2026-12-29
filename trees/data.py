@@ -9,10 +9,12 @@ import gzip
 import hashlib
 import io
 import random
+import time
 import urllib.request
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
+from http.client import HTTPException
 from pathlib import Path
 
 from trees.species import SPECIES, Species
@@ -129,14 +131,17 @@ def download(folder: Path, only: str | None = None, source: Path = PHOTOS) -> No
             return None
         path.parent.mkdir(parents=True, exist_ok=True)
         url = f"{BUCKET}/photos/{row['photo_id']}/medium.{row['extension']}"
-        try:
-            with urllib.request.urlopen(url, timeout=30) as response:
-                partial = path.with_suffix(".part")
-                partial.write_bytes(response.read())
-                partial.rename(path)
-        except OSError as error:
-            return f"{url}: {error}"
-        return None
+        for wait in (1, 4, 0):
+            try:
+                with urllib.request.urlopen(url, timeout=30) as response:
+                    partial = path.with_suffix(".part")
+                    partial.write_bytes(response.read())
+                    partial.rename(path)
+                return None
+            except (OSError, HTTPException) as error:
+                problem = f"{url}: {error}"
+                time.sleep(wait)
+        return problem
 
     rows = [row for row in read(source) if only in (None, row["split"])]
     with ThreadPoolExecutor(16) as pool:
