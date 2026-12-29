@@ -1,0 +1,193 @@
+{
+ "size": 288,
+ "bytes": 24086027,
+ "species": [
+  {
+   "key": "almond",
+   "name": "Almond",
+   "latin": "Prunus amygdalus"
+  },
+  {
+   "key": "beech",
+   "name": "Beech",
+   "latin": "Fagus sylvatica"
+  },
+  {
+   "key": "birch",
+   "name": "Birch",
+   "latin": "Betula"
+  },
+  {
+   "key": "chestnut",
+   "name": "Sweet chestnut",
+   "latin": "Castanea sativa"
+  },
+  {
+   "key": "elm",
+   "name": "Elm",
+   "latin": "Ulmus"
+  },
+  {
+   "key": "eucalyptus",
+   "name": "Eucalyptus",
+   "latin": "Eucalyptus globulus, E. camaldulensis"
+  },
+  {
+   "key": "oak",
+   "name": "Oak",
+   "latin": "Quercus robur, Q. petraea, Q. pyrenaica"
+  },
+  {
+   "key": "pine",
+   "name": "Pine",
+   "latin": "Pinus"
+  }
+ ],
+ "samples": [
+  {
+   "id": "338376264",
+   "species": "oak",
+   "taxon": "Quercus robur",
+   "observer": "thierrya",
+   "license": [
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "window": [
+    0.05,
+    0.05,
+    0.75
+   ],
+   "note": ""
+  },
+  {
+   "id": "235270661",
+   "species": "elm",
+   "taxon": "Ulmus glabra",
+   "observer": "elenasmirnova",
+   "license": [
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+   ],
+   "window": [
+    0.2,
+    0.14,
+    0.72
+   ],
+   "note": ""
+  },
+  {
+   "id": "180050130",
+   "species": "almond",
+   "taxon": "Prunus amygdalus",
+   "observer": "anna_c56",
+   "license": [
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "window": [
+    0.3,
+    0.1,
+    0.8
+   ],
+   "note": ""
+  },
+  {
+   "id": "334799293",
+   "species": "birch",
+   "taxon": "Betula pendula",
+   "observer": "oleksandr_shynder",
+   "license": [
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+   ],
+   "window": [
+    0.2,
+    0.05,
+    0.85
+   ],
+   "note": ""
+  },
+  {
+   "id": "136221166",
+   "species": "pine",
+   "taxon": "Pinus sylvestris",
+   "observer": "gabrielmayrhofer",
+   "license": [
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+   ],
+   "window": [
+    0.15,
+    0.05,
+    0.85
+   ],
+   "note": ""
+  },
+  {
+   "id": "646676326",
+   "species": "chestnut",
+   "taxon": "Castanea sativa",
+   "observer": "noefleufrou",
+   "license": [
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+   ],
+   "window": [
+    0.15,
+    0.05,
+    0.85
+   ],
+   "note": ""
+  },
+  {
+   "id": "109632460",
+   "species": "eucalyptus",
+   "taxon": "Eucalyptus globulus",
+   "observer": "al_kordesch",
+   "license": [
+    "CC0",
+    "https://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "window": [
+    0.15,
+    0.05,
+    0.85
+   ],
+   "note": ""
+  },
+  {
+   "id": "188760218",
+   "species": "beech",
+   "taxon": "Fagus sylvatica",
+   "observer": "zekemarshall",
+   "license": [
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+   ],
+   "window": [
+    0.2,
+    0.05,
+    0.85
+   ],
+   "note": ""
+  },
+  {
+   "id": "165312965",
+   "species": "elm",
+   "taxon": "Ulmus laevis",
+   "observer": "katrin_simon",
+   "license": [
+    "CC BY 4.0",
+    "https://creativecommons.org/licenses/by/4.0/"
+   ],
+   "window": [
+    0.15,
+    0.04,
+    0.92
+   ],
+   "note": "The network gets this one wrong."
+  }
+ ],
+ "accuracy": "It gets 85% of 622 photos right, all by people whose photos it had never seen. In 92% the right tree is among its first two."
+}

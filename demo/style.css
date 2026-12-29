@@ -1,0 +1,95 @@
+@font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url("fonts/alegreya-sans-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+/* Cyanotype: the blue prints botanists made by laying plants on treated paper. */
+:root {
+  --blue: #12406f;
+  --deep: #0c2f55;
+  --line: #7fa6c9;
+  --pale: #c4d8e8;
+  --paper: #f2f7fa;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: clamp(1.25rem, 3.5vw, 2.75rem) clamp(1rem, 4vw, 3rem) 4rem;
+  background: var(--blue);
+  color: var(--paper);
+  font: 400 1.1875rem/1.45 "Alegreya Sans", "Gill Sans", sans-serif;
+  font-variant-numeric: lining-nums;
+}
+.top, main { max-width: 72rem; margin-inline: auto; }
+h1 { margin: 0; font-size: clamp(2.75rem, 7vw, 4.75rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.02em; }
+h2 { margin: 0 0 0.75rem; font-size: 1.75rem; font-weight: 800; line-height: 1.15; }
+.top p { max-width: 60ch; margin: 0.9rem 0 1.75rem; font-size: 1.3125rem; line-height: 1.4; color: var(--pale); }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 2px; text-decoration-color: var(--line); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+
+.bench { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.25rem 2.25rem; }
+
+/* The photo, and the square the network looks at */
+.stage { position: relative; aspect-ratio: 4 / 3; background: var(--deep); overflow: hidden; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.window { position: absolute; left: 0; top: 0; cursor: grab; touch-action: none; box-shadow: 0 0 0 3px var(--paper); }
+.window.held { cursor: grabbing; }
+.window:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; box-shadow: 0 0 0 3px var(--paper), 0 0 0 9px var(--paper); }
+.grip { position: absolute; right: -0.75rem; bottom: -0.75rem; width: 2.75rem; height: 2.75rem; cursor: nwse-resize; touch-action: none; }
+.grip::after { content: ""; position: absolute; right: 0.375rem; bottom: 0.375rem; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--paper); }
+.loading { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 0.6rem 1rem; background: var(--deep); font-weight: 700; }
+.loading::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: calc(var(--done, 0) * 100%); background: var(--paper); }
+.loading[hidden] { display: none; }
+
+/* The answer: each leaf fills up to how sure the network is */
+.answer { display: flex; flex-direction: column; }
+.verdict { margin: 0; min-height: 2.2em; font-size: 2.125rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
+.verdict small { display: block; margin-top: 0.15rem; font-size: 1.1875rem; font-weight: 400; letter-spacing: 0; color: var(--pale); }
+.verdict small.latin { font-style: italic; }
+.leaves { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem 0.5rem; margin: 0.75rem 0 1rem; padding: 0; list-style: none; }
+.leaves li { text-align: center; line-height: 1.15; color: var(--pale); }
+.leaves svg { display: block; width: 100%; height: auto; max-height: 9.5rem; margin-bottom: 0.3rem; overflow: visible; }
+.leaves .outline { fill: none; stroke: var(--line); stroke-width: 1.4; stroke-linejoin: round; }
+.leaves .veins { fill: none; stroke: var(--line); stroke-width: 1; }
+.leaves .fill { fill: var(--paper); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.leaves .veins-on { fill: none; stroke: var(--blue); stroke-width: 1; }
+.leaves .name { display: block; font-size: 1.0625rem; }
+.leaves .share { display: block; font-size: 1.0625rem; font-variant-numeric: tabular-nums lining-nums; }
+.leaves .first { color: var(--paper); font-weight: 700; }
+.leaves .first .outline { stroke: var(--paper); }
+.toggle { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; margin-top: auto; cursor: pointer; }
+.toggle input { flex: none; width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--deep); color-scheme: light; }
+
+.tray { grid-column: 1 / -1; display: flex; gap: 0.75rem; align-items: stretch; }
+.tray ul { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.tray button { display: block; width: 100%; padding: 0; border: 0; background: var(--deep); cursor: pointer; }
+.tray img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.tray button:hover { box-shadow: 0 0 0 2px var(--line); }
+.tray button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--paper); }
+.own { position: relative; display: grid; place-items: center; width: 9rem; padding: 0.5rem 0.9rem; background: var(--paper); color: var(--deep); font-weight: 700; line-height: 1.2; text-align: center; cursor: pointer; }
+.own:hover { background: #fff; }
+.own input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.own:focus-within { outline: 3px solid var(--paper); outline-offset: 3px; }
+.credit { grid-column: 1 / -1; min-height: 1.45em; margin: -0.4rem 0 0; font-size: 1.0625rem; color: var(--pale); }
+
+.notes { margin-top: 3.5rem; }
+.notes p { max-width: 64ch; margin: 0 0 0.8rem; }
+.noscript { max-width: 72rem; margin: 2rem auto; font-weight: 700; }
+
+@media (max-width: 56rem) {
+  .bench { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .verdict { min-height: 2.4em; }
+  .leaves { grid-template-columns: repeat(8, 1fr); gap: 0.25rem; }
+  .tray { flex-direction: column; }
+  .own { width: 100%; min-height: 3rem; }
+}
+@media (max-width: 40rem) {
+  .leaves { grid-template-columns: repeat(4, 1fr); gap: 0.75rem 0.5rem; }
+  .leaves svg { max-height: 6rem; }
+  .tray ul { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaves .fill { transition: none; }
+}

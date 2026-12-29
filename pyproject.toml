@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tree-species-classifier"
+version = "1.0.0"
+description = "Tells eight trees apart from a photo, with a ResNet50 that runs in the browser."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Mario Cobreros del Caz" }]
+dependencies = ["numpy>=1.26", "pillow>=10", "onnxruntime>=1.18"]
+
+[project.optional-dependencies]
+train = ["fastai>=2.8,<3", "h5py>=3.11", "onnx>=1.16"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+trees = "trees.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["trees"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "PTH", "C4"]
+ignore = ["RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which tree is this?</title>
+<meta name="description" content="A neural network that tells eight trees apart from a photo. Drag the square and see how its answer changes. It runs in your browser.">
+<meta name="theme-color" content="#12406f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/alegreya-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Which tree is this?</h1>
+  <p>A neural network looks at whatever is inside the square and says which of eight trees it sees. Drag the square over a leaf, the bark or the sky, and watch the answer change.</p>
+</header>
+
+<main>
+  <section class="bench" id="bench" aria-label="Demo">
+    <div class="stage" id="stage">
+      <canvas id="photo" role="img" aria-label="Photo"></canvas>
+      <div class="window" id="window" tabindex="0" role="group" aria-label="What the network sees. Move it with the arrow keys and resize it with plus and minus." aria-describedby="answer">
+        <span class="grip" id="grip" aria-hidden="true"></span>
+      </div>
+      <p class="loading" id="loading" role="status">Loading the network</p>
+    </div>
+
+    <div class="answer">
+      <p class="verdict" id="answer" aria-live="polite">&nbsp;</p>
+      <ul class="leaves" id="leaves"></ul>
+      <label class="toggle"><input type="checkbox" id="evidence"> Keep colour only where it found evidence</label>
+    </div>
+
+    <div class="tray">
+      <ul id="samples" aria-label="Photos to try"></ul>
+      <label class="own" for="file">Use your own photo<input type="file" id="file" accept="image/*"></label>
+    </div>
+    <p class="credit" id="credit"></p>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">Before you trust it</h2>
+    <p>It only knows these eight trees. Show it a palm, or your cat, and it will still pick one of them.</p>
+    <p id="accuracy"></p>
+    <p>None of the photos above was used to train it. Your own photos stay on your device: the network is downloaded once and runs here, in your browser.</p>
+    <p><a href="https://github.com/Mario-Cu/tree-species-classifier">Read the code and the measurements on GitHub</a></p>
+  </section>
+</main>
+<noscript><p class="noscript">This demo runs the network in your browser, so it needs JavaScript.</p></noscript>
+</body>
+</html>
